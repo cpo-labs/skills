@@ -1,5 +1,5 @@
 @_memory/domain-model.md
-Offene Punkte: `_memory/open-threads.md` (wird nicht mehr automatisch geladen, bei Bedarf lesen)
+Open threads: `_memory/open-threads.md` (not loaded automatically, read when needed)
 
 # {{PROJECT}}
 

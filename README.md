@@ -1,22 +1,27 @@
 # skills
 
-Eight working skills for [Claude Code](https://claude.com/claude-code), distilled
-from daily use. Built at [AppSales Labs](https://labs.appsales-consulting.de).
-No frameworks, no dependencies: each skill is a self-contained Markdown file
-(plus a template folder where it helps) that changes how the agent works.
+[![CI](https://github.com/cpo-labs/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/cpo-labs/skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## The skills
+Eight skills for [Claude Code](https://code.claude.com/docs/en/skills), from
+daily use. Each one is a Markdown file that changes how the agent works: how it
+plans, hands over, remembers and writes. No framework, no dependencies.
 
-| Skill | What it does |
-|---|---|
-| **plan-interview** | Interviews you one question at a time, with a recommendation per question, until your plan actually holds up |
-| **blueprint** | Turns a one-sentence idea into a buildable plan: phases with visible results, risks, testable success criteria |
-| **baton** | Saves the state of a working session as a handoff file and picks it up seamlessly in the next session |
-| **voiceprint** | Distills a reusable voice profile from your real writing samples, so AI output sounds like you |
-| **brandkit** | Defines your brand once as two text files (design + voice) and enforces them on every rendered output |
-| **elephant** | Persistent project memory as plain Markdown files with an index: no database, readable by humans and agents |
-| **council** | Convenes a four-voice council (Architect, Skeptic, Pragmatist, Critic) for ambiguous decisions, surfacing structured disagreement before you choose |
-| **projekt-init** | Scaffolds a clean project skeleton (vision, brief, agent instructions, file-based `_memory/`) so humans and agents can navigate a new repo from day one |
+## Which one do I need?
+
+| When this happens | Use | What you get |
+|---|---|---|
+| The plan sounds fine, but you have a bad feeling about it | [plan-interview](skills/plan-interview/SKILL.md) | One question at a time, each with a recommendation, until nothing important is open |
+| You have one sentence and want to build | [blueprint](skills/blueprint/SKILL.md) | Goal, non-goals, assumptions, phases with visible results, risks |
+| Two options, both plausible | [council](skills/council/SKILL.md) | Four voices that disagree on purpose, then a recommendation |
+| The session is getting long | [baton](skills/baton/SKILL.md) | A handoff file with the state and exactly one next step |
+| The agent forgets what you decided last week | [elephant](skills/elephant/SKILL.md) | Project memory as plain files: one fact per file, one index |
+| A new repository, and nobody knows where things go | [projekt-init](skills/projekt-init/SKILL.md) | A small skeleton for vision, brief, agent instructions and memory |
+| AI text that does not sound like you | [voiceprint](skills/voiceprint/SKILL.md) | A `VOICE.md` taken from your own writing, with evidence for every claim |
+| Every generated page looks different | [brandkit](skills/brandkit/SKILL.md) | `DESIGN.md` and `VOICE.md` as the binding source for every render |
+
+They combine well: `plan-interview` before `blueprint`, `voiceprint` as input for
+`brandkit`, `baton` at the end of each session.
 
 ## Install
 
@@ -26,19 +31,54 @@ cd skills
 ./install.sh
 ```
 
-This copies the skills into `~/.claude/skills/`. Start a new Claude Code
-session and they are available. To install a single skill, copy its folder:
+This copies all eight into `~/.claude/skills/`. A skill you already have under the
+same name is skipped, never overwritten. To install only one:
 
 ```bash
-cp -R skills/baton ~/.claude/skills/baton
+mkdir -p ~/.claude/skills
+cp -R skills/baton ~/.claude/skills/
 ```
 
-## How skills work
+Then start a new Claude Code session.
 
-Claude Code reads `SKILL.md` files from `~/.claude/skills/` and triggers them
-based on the `description` in the frontmatter. No configuration needed. Each
-skill in this repo is self-contained and documented inside its own file.
+## Use
+
+Say what you want, and Claude picks the skill from its description. Or call it by
+name:
+
+```
+/plan-interview I want to move our file uploads to S3
+/blueprint a CLI that finds duplicate photos and moves them to a review folder
+/council monorepo or two repositories?
+/baton save
+```
+
+A handoff file from `baton` looks like this:
+
+```markdown
+# Baton: invoice import
+Date: 2026-06-11
+
+## State
+- Parser implemented in `src/parse.ts`, covered by `tests/parse.test.ts`
+- Upload handler exists in `src/routes/upload.ts` but does not call the parser yet
+
+## Next step
+Wire `parseInvoice()` into the upload handler in `src/routes/upload.ts`
+```
+
+## Before you install
+
+A skill is an instruction to your agent. Read it first, as you would read a shell
+script from the internet. These are short enough for that: each is one file of
+about 130 to 210 lines.
+
+## Credits
+
+`council` is adapted from [affaan-m/ECC](https://github.com/affaan-m/ECC) by Affaan
+Mustafa (MIT), see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The other
+seven were written at [AppSales Labs](https://labs.appsales-consulting.de).
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE)

@@ -200,3 +200,9 @@ Likely council shape:
 - Critic focuses on support burden, expectation debt, and rollout confusion
 
 The value is not unanimity. The value is making the disagreement legible before choosing.
+
+## Credit
+
+Adapted from the `council` skill in [affaan-m/ECC](https://github.com/affaan-m/ECC),
+copyright (c) 2026 Affaan Mustafa, MIT License. See `THIRD_PARTY_NOTICES.md` in
+the repository.
