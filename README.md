@@ -1,11 +1,50 @@
-# skills
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/logo-light.png">
+  <img alt="Skills" src="docs/images/logo-light.png" width="300">
+</picture>
+
+# Skills for people who have to live with the result
 
 [![CI](https://github.com/cpo-labs/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/cpo-labs/skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Eight skills for [Claude Code](https://code.claude.com/docs/en/skills), from
-daily use. Each one is a Markdown file that changes how the agent works: how it
-plans, hands over, remembers and writes. No framework, no dependencies.
+My agent skills, from daily work with [Claude Code](https://code.claude.com/docs/en/skills).
+
+An agent that writes code fast also makes the wrong decision fast. These eight
+skills slow it down where that matters: before the plan is fixed, when a decision
+is open, and when a session ends. The rest of the time they stay out of the way.
+
+They are small, independent of each other, and plain Markdown. Take one, change
+it, make it yours.
+
+## Install in 30 seconds
+
+```bash
+npx skills@latest add cpo-labs/skills
+```
+
+Pick the skills you want, start a new session, done. The installer is
+[skills.sh](https://skills.sh) and works with other agents too.
+
+<details>
+<summary><strong>Without npx</strong></summary>
+
+```bash
+git clone https://github.com/cpo-labs/skills.git
+cd skills
+./install.sh
+```
+
+This copies all eight into `~/.claude/skills/`. A skill you already have under the
+same name is skipped, never overwritten. To install only one:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R skills/baton ~/.claude/skills/
+```
+
+</details>
 
 ## Which one do I need?
 
@@ -22,24 +61,6 @@ plans, hands over, remembers and writes. No framework, no dependencies.
 
 They combine well: `plan-interview` before `blueprint`, `voiceprint` as input for
 `brandkit`, `baton` at the end of each session.
-
-## Install
-
-```bash
-git clone https://github.com/cpo-labs/skills.git
-cd skills
-./install.sh
-```
-
-This copies all eight into `~/.claude/skills/`. A skill you already have under the
-same name is skipped, never overwritten. To install only one:
-
-```bash
-mkdir -p ~/.claude/skills
-cp -R skills/baton ~/.claude/skills/
-```
-
-Then start a new Claude Code session.
 
 ## Use
 
@@ -78,6 +99,11 @@ about 130 to 210 lines.
 `council` is adapted from [affaan-m/ECC](https://github.com/affaan-m/ECC) by Affaan
 Mustafa (MIT), see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The other
 seven were written at [AppSales Labs](https://labs.appsales-consulting.de).
+
+## More
+
+I write about what works with agents, and what does not, on
+[Better Call Salt](https://labs.appsales-consulting.de/salt/en/).
 
 ## License
 
